@@ -1,0 +1,120 @@
+Problem_ID,Title,Solution,tutoring_guide
+1,Two Sum,"class Solution {
+ public:
+  vector<int> twoSum(vector<int>& nums, int target) {
+    unordered_map<int, int> numToIndex;
+
+    for (int i = 0; i < nums.size(); ++i) {
+      if (const auto it = numToIndex.find(target - nums[i]);
+          it != cend(numToIndex))
+        return {it->second, i};
+      numToIndex[nums[i]] = i;
+    }
+
+    throw;
+  }
+};","{""steps"": [{""step_id"": 1, ""hint"": ""A straightforward way to start is the brute-force approach. How could you approach this problem initially, by checking every possible pair of numbers?"", ""relevant_code_snippet"": ""for (int i = 0; i < nums.size(); ++i) {\n    // ... what goes here to check for pairs?\n}""}, {""step_id"": 2, ""hint"": ""To check every distinct pair, you'll need another loop. How would you structure these nested loops to ensure you don't check the same pair twice or a number with itself?"", ""relevant_code_snippet"": ""for (int i = 0; i < nums.size(); ++i) {\n    for (int j = /* ? */; j < nums.size(); ++j) {\n        // Check nums[i] and nums[j]\n    }\n}""}, {""step_id"": 3, ""hint"": ""Once you have `nums[i]` and `nums[j]`, what's the condition to check if they form the target sum? What would be the time complexity of this brute-force approach with nested loops?"", ""relevant_code_snippet"": ""if (nums[i] + nums[j] == target) {\n    // Found a pair!\n}""}, {""step_id"": 4, ""hint"": ""You're right, the brute-force approach has a time complexity of O(N^2). For larger inputs, this can be quite slow. Can you think of any way to reduce the time spent searching for the second number for each `nums[i]`?"", ""relevant_code_snippet"": """"}, {""step_id"": 5, ""hint"": ""For each number `x` (which is `nums[i]`), we're looking for its 'complement', which is `target - x`. How can we quickly determine if this `complement` already exists in the part of the array we've processed so far, or efficiently find it in the remaining part?"", ""relevant_code_snippet"": ""int complement = target - nums[i];\n// How to find this 'complement' quickly?""}, {""step_id"": 6, ""hint"": ""Excellent thought! We need a way to perform fast lookups. What data structure provides near O(1) average time complexity for searching, insertion, and deletion of elements?"", ""relevant_code_snippet"": ""// Think about data structures optimized for search operations.""}, {""step_id"": 7, ""hint"": ""A hash map (or dictionary) is indeed the perfect tool! Now, considering we need to return the *indices* of the two numbers, what information would you store as the `key` and what as the `value` in your hash map?"", ""relevant_code_snippet"": ""unordered_map<int, int> numMap;\n// What to store as key? What as value?""}, {""step_id"": 8, ""hint"": ""Great! Storing the number as the key and its index as the value makes sense. Now, as you iterate through the `nums` array, for each `nums[i]`, what's the first thing you should do with your hash map?"", ""relevant_code_snippet"": ""for (int i = 0; i < nums.size(); ++i) {\n    // Inside the loop, what's the first check you make using numMap?\n}""}, {""step_id"": 9, ""hint"": ""Correct, you should calculate the `complement = target - nums[i]` and check if it exists in your `numMap`. If you find it, you have your pair! What values would you return?"", ""relevant_code_snippet"": ""if (numMap.count(complement)) {\n    // What indices do you return?\n}""}, {""step_id"": 10, ""hint"": ""What if the `complement` is *not* found in the map? What information about the current number (`nums[i]`) should you add to the `numMap` for future iterations?"", ""relevant_code_snippet"": ""else {\n    // How do you prepare the map for future lookups?\n}""}, {""step_id"": 11, ""hint"": ""Considering this approach where you iterate through the array once and perform (on average) O(1) hash map operations per element, what would be the overall time complexity? And what about the space complexity for storing elements in the hash map?"", ""relevant_code_snippet"": """"}]}"
+2,Add Two Numbers,"class Solution {
+ public:
+  ListNode* addTwoNumbers(ListNode* l1, ListNode* l2) {
+    ListNode dummy(0);
+    ListNode* curr = &dummy;
+    int carry = 0;
+
+    while (l1 || l2 || carry) {
+      if (l1 != nullptr) {
+        carry += l1->val;
+        l1 = l1->next;
+      }
+      if (l2 != nullptr) {
+        carry += l2->val;
+        l2 = l2->next;
+      }
+      curr->next = new ListNode(carry % 10);
+      carry /= 10;
+      curr = curr->next;
+    }
+
+    return dummy.next;
+  }
+};","{""steps"": [{""step_id"": 1, ""hint"": ""A straightforward way to start is the brute-force approach. For adding two numbers represented in a somewhat unusual way like linked lists, how might you first convert them into a more familiar format before performing the addition? What are the potential advantages and disadvantages of such an approach?"", ""relevant_code_snippet"": """"}, {""step_id"": 2, ""hint"": ""Considering that the problem typically implies the numbers could be arbitrarily large (exceeding standard integer type limits), what limitation does converting them to native integer types introduce? Despite this, what would be the time complexity if we *could* convert them, add them, and then convert the sum back to a linked list? Think about the number of operations relative to the length of the input lists, say N and M."", ""relevant_code_snippet"": """"}, {""step_id"": 3, ""hint"": ""Given the potential for extremely large numbers, we can't rely on standard integer conversions. Let's think about how we manually add two large numbers on paper. What's the fundamental process we follow, digit by digit? How does the concept of 'carry-over' play a role?"", ""relevant_code_snippet"": """"}, {""step_id"": 4, ""hint"": ""Translating that manual process to linked lists, which represent digits. How would you traverse both input linked lists simultaneously, starting from their heads? What variable would you need to maintain the 'carry' from one position to the next, and how would you initialize it?"", ""relevant_code_snippet"": """"}, {""step_id"": 5, ""hint"": ""For each 'column' (or corresponding digit position), you'll add the digits from `l1` and `l2` (if they exist) along with the current `carry`. Once you have this sum, how do you determine the digit for the result list, and what is the 'new' carry for the next position? Think about modular arithmetic and integer division."", ""relevant_code_snippet"": """"}, {""step_id"": 6, ""hint"": ""As you calculate each new digit for the result, you'll need to create a new `ListNode` and append it to your result linked list. What's a common pattern or 'trick' used when building a new linked list to simplify the process of handling the head node and subsequent nodes?"", ""relevant_code_snippet"": """"}, {""step_id"": 7, ""hint"": ""Your loop needs to continue as long as there are digits in either of the input lists. However, what if one list is longer than the other? And what if, after processing all digits from both lists, you still have a carry-over? How would your loop condition need to account for all these possibilities?"", ""relevant_code_snippet"": """"}, {""step_id"": 8, ""hint"": ""Once your loop terminates, you will have constructed the entire result list. If you used the common pattern discussed in step 6 for building the list, how do you correctly return the head of the *actual* result list (not including any helper nodes)?"", ""relevant_code_snippet"": """"}]}"
+3,Longest Substring Without Repeating Characters,"class Solution {
+ public:
+  int lengthOfLongestSubstring(string s) {
+    int ans = 0;
+    vector<int> count(128);
+
+    for (int l = 0, r = 0; r < s.length(); ++r) {
+      ++count[s[r]];
+      while (count[s[r]] > 1)
+        --count[s[l++]];
+      ans = max(ans, r - l + 1);
+    }
+
+    return ans;
+  }
+};","{""steps"": [{""step_id"": 1, ""hint"": ""Let's start with a foundational approach. How would you initially think about finding all possible substrings and then checking if each one meets the criteria of having no repeating characters?"", ""relevant_code_snippet"": """"}, {""step_id"": 2, ""hint"": ""If you were to iterate through all possible substrings, how would you define the start and end points for each substring? And once you have a substring, how would you efficiently check if it contains any repeating characters?"", ""relevant_code_snippet"": ""for (int i = 0; i < s.length(); ++i) {\n    for (int j = i; j < s.length(); ++j) {\n        // Substring s[i...j]\n        // Check for repeating characters here\n    }\n}""}, {""step_id"": 3, ""hint"": ""Consider the brute-force approach we just discussed. If you have nested loops to define every substring, and within that, another operation to check for character uniqueness (perhaps using a hash set or a frequency array), what would be the overall time complexity of this approach in terms of 'N', the length of the string?"", ""relevant_code_snippet"": """"}, {""step_id"": 4, ""hint"": ""While O(N^3) or O(N^2) might work for small inputs, it's often too slow. Can we improve upon the repeated character check *within* a substring? For instance, when you're extending a substring `s[i...j]` to `s[i...j+1]`, do you really need to re-check `s[i...j]` from scratch?"", ""relevant_code_snippet"": ""std::set<char> current_chars;\n// When checking s[i...j]:\n// Add s[k] to set for k from i to j. If already present, it's a repeat.""}, {""step_id"": 5, ""hint"": ""Imagine you have a 'window' of characters `s[left...right]`. If you expand this window by moving `right` one step to `right + 1`, and `s[right + 1]` is a character already present in `s[left...right]`, what does that tell you about the current window? And what action must you take to make the window valid again (i.e., contain no repeating characters)?"", ""relevant_code_snippet"": """"}, {""step_id"": 6, ""hint"": ""To implement the 'window' idea efficiently, you'll need to keep track of the characters currently within your window `s[left...right]`. What data structure would allow you to quickly add characters, remove characters, and check their frequency or presence within the window?"", ""relevant_code_snippet"": """"}, {""step_id"": 7, ""hint"": ""Let's combine these ideas. You have a `left` pointer and a `right` pointer, both starting at the beginning of the string. You also have your chosen data structure (e.g., a frequency map/array) to track characters in the window `[left, right]`. Describe the main loop and what happens inside it as the `right` pointer iterates through the string."", ""relevant_code_snippet"": ""int left = 0;\nint max_length = 0;\n// Data structure initialization (e.g., std::vector<int> char_counts(128, 0);)\n\nfor (int right = 0; right < s.length(); ++right) {\n    // 1. Add s[right] to window tracking\n    // 2. Check for duplicates and shrink window from left if needed\n    // 3. Update max_length\n}""}, {""step_id"": 8, ""hint"": ""Focus on step 2 from the previous hint: 'Check for duplicates and shrink window from left if needed.' If, after adding `s[right]`, your frequency map/array indicates that `s[right]` now has a count greater than 1, what specific operation must you perform, and how does the `left` pointer move to resolve this duplicate?"", ""relevant_code_snippet"": ""while (/* condition for duplicate */) {\n    // Remove s[left] from window tracking\n    left++;\n}""}, {""step_id"": 9, ""hint"": ""Once you've ensured the current window `s[left...right]` contains no repeating characters, how do you calculate its length? And how do you keep track of the *longest* such window found so far?"", ""relevant_code_snippet"": ""int current_window_length = /* calculate length */;\nmax_length = std::max(max_length, current_window_length);""}, {""step_id"": 10, ""hint"": ""Consider the optimal sliding window approach we've developed. Each character in the string is visited by the `right` pointer exactly once. What about the `left` pointer? How many times, at most, does each character get 'processed' by the `left` pointer? What is the overall time complexity now? And what about the space complexity, considering your choice of data structure for tracking characters?"", ""relevant_code_snippet"": """"}]}"
+4,Median of Two Sorted Arrays,"class Solution {
+ public:
+  double findMedianSortedArrays(vector<int>& nums1, vector<int>& nums2) {
+    const int n1 = nums1.size();
+    const int n2 = nums2.size();
+    if (n1 > n2)
+      return findMedianSortedArrays(nums2, nums1);
+
+    int l = 0;
+    int r = n1;
+
+    while (l <= r) {
+      const int partition1 = (l + r) / 2;
+      const int partition2 = (n1 + n2 + 1) / 2 - partition1;
+      const int maxLeft1 = partition1 == 0 ? INT_MIN : nums1[partition1 - 1];
+      const int maxLeft2 = partition2 == 0 ? INT_MIN : nums2[partition2 - 1];
+      const int minRight1 = partition1 == n1 ? INT_MAX : nums1[partition1];
+      const int minRight2 = partition2 == n2 ? INT_MAX : nums2[partition2];
+      if (maxLeft1 <= minRight2 && maxLeft2 <= minRight1)
+        return (n1 + n2) % 2 == 0
+                   ? (max(maxLeft1, maxLeft2) + min(minRight1, minRight2)) * 0.5
+                   : max(maxLeft1, maxLeft2);
+      else if (maxLeft1 > minRight2)
+        r = partition1 - 1;
+      else
+        l = partition1 + 1;
+    }
+
+    throw;
+  }
+};","{""steps"": [{""step_id"": 1, ""hint"": ""A straightforward way to start is the brute-force approach. How could you approach this problem initially, perhaps by combining the two arrays?"", ""relevant_code_snippet"": """"}, {""step_id"": 2, ""hint"": ""If you were to merge the two sorted arrays into a single sorted array, what would be the time complexity of that operation? And once merged, what would be the complexity to find the median element?"", ""relevant_code_snippet"": """"}, {""step_id"": 3, ""hint"": ""While merging is correct, could we do better? The problem asks only for the median, not the full merged array. Do we really need to construct the entire merged array to find just one or two elements? What does the median fundamentally represent in a sorted list?"", ""relevant_code_snippet"": """"}, {""step_id"": 4, ""hint"": ""The median divides a sorted list into two halves such that all elements in the left half are less than or equal to all elements in the right half. If we consider the *conceptual* merged sorted array, how many elements would be in its 'left half'?"", ""relevant_code_snippet"": ""const int n1 = nums1.size();\nconst int n2 = nums2.size();\nconst int totalLength = n1 + n2;\n// Number of elements in the 'left partition' of the combined array.""}, {""step_id"": 5, ""hint"": ""Instead of physically merging, let's think about partitioning *both* `nums1` and `nums2`. We're looking for a partition `partition1` in `nums1` and a `partition2` in `nums2` such that the elements `nums1[0...partition1-1]` and `nums2[0...partition2-1]` together form this 'left half' we discussed. What is the total count of elements these two 'left halves' should contain?"", ""relevant_code_snippet"": ""const int halfLength = (n1 + n2 + 1) / 2; // This formulation helps handle both odd and even total lengths consistently.""}, {""step_id"": 6, ""hint"": ""If you choose a value for `partition1` (the number of elements taken from `nums1` for the left half), how does that choice automatically determine `partition2` (the number of elements to take from `nums2` for the left half), given our `halfLength`?"", ""relevant_code_snippet"": ""const int partition2 = halfLength - partition1;""}, {""step_id"": 7, ""hint"": ""We need to find the *correct* `partition1`. What conditions must be true for the elements surrounding these two partitions to ensure we've successfully divided the *conceptual* merged array into its two valid halves?"", ""relevant_code_snippet"": ""// Consider maxLeft1, minRight1, maxLeft2, minRight2, which are the elements immediately adjacent to the partitions.""}, {""step_id"": 8, ""hint"": ""Specifically, let `maxLeft1` be `nums1[partition1 - 1]` and `minRight1` be `nums1[partition1]`, and similarly for `nums2`. For a valid partition, what inequalities must hold between these four values?"", ""relevant_code_snippet"": ""if (maxLeft1 <= minRight2 && maxLeft2 <= minRight1)""}, {""step_id"": 9, ""hint"": ""If these conditions are *not* met, how can we efficiently adjust our `partition1`? For instance, if `maxLeft1 > minRight2`, what does this imply? Is `partition1` too large or too small, and which direction should we search next?"", ""relevant_code_snippet"": ""else if (maxLeft1 > minRight2)\n    // Adjust the search range for partition1 to go left\nelse // maxLeft2 > minRight1\n    // Adjust the search range for partition1 to go right""}, {""step_id"": 10, ""hint"": ""This iterative adjustment process, cutting the search space in half, strongly suggests a particular algorithm. Which one are we implicitly describing?"", ""relevant_code_snippet"": ""int l = 0;\nint r = n1;\n\nwhile (l <= r) {\n    const int partition1 = (l + r) / 2;\n    // ... rest of the logic ...\n}""}, {""step_id"": 11, ""hint"": ""What are the valid range boundaries for `partition1` when performing this search? Remember that `partition1` could theoretically be 0 (taking no elements from `nums1` for the left half) or `n1` (taking all elements from `nums1`)."", ""relevant_code_snippet"": ""int l = 0;\nint r = n1;""}, {""step_id"": 12, ""hint"": ""How do you handle edge cases where `partition1` or `partition2` is 0 (meaning the left part of that array is empty) or `n1` (meaning the right part of that array is empty)? How can you assign `maxLeft` or `minRight` values in these scenarios to ensure the inequalities still work correctly?"", ""relevant_code_snippet"": ""const int maxLeft1 = partition1 == 0 ? INT_MIN : nums1[partition1 - 1];\nconst int minRight1 = partition1 == n1 ? INT_MAX : nums1[partition1];\n// Similar for maxLeft2 and minRight2""}, {""step_id"": 13, ""hint"": ""Once you've found the correct `partition1` (and thus `partition2`), how do you calculate the final median? Remember to distinguish between total array lengths being odd versus even."", ""relevant_code_snippet"": ""return (n1 + n2) % 2 == 0\n    ? (max(maxLeft1, maxLeft2) + min(minRight1, minRight2)) * 0.5\n    : max(maxLeft1, maxLeft2);""}, {""step_id"": 14, ""hint"": ""A common optimization for this problem is to always perform the binary search on the *smaller* of the two arrays. Why would this be a beneficial strategy in terms of performance?"", ""relevant_code_snippet"": ""if (n1 > n2)\n    return findMedianSortedArrays(nums2, nums1);""}]}"
+5,Longest Palindromic Substring,"class Solution {
+ public:
+  string longestPalindrome(string s) {
+    if (s.empty())
+      return """";
+
+    // [start, end] indices of the longest palindrome in s
+    pair<int, int> indices{0, 0};
+
+    for (int i = 0; i < s.length(); ++i) {
+      const auto [l1, r1] = extend(s, i, i);
+      if (r1 - l1 > indices.second - indices.first)
+        indices = {l1, r1};
+      if (i + 1 < s.length() && s[i] == s[i + 1]) {
+        const auto [l2, r2] = extend(s, i, i + 1);
+        if (r2 - l2 > indices.second - indices.first)
+          indices = {l2, r2};
+      }
+    }
+
+    return s.substr(indices.first, indices.second - indices.first + 1);
+  }
+
+ private:
+  // Returns [start, end] indices of the longest palindrome extended from
+  // s[i..j]
+  pair<int, int> extend(const string& s, int i, int j) {
+    for (; i >= 0 && j < s.length(); --i, ++j)
+      if (s[i] != s[j])
+        break;
+    return {i + 1, j - 1};
+  }
+};","{""steps"": [{""step_id"": 1, ""hint"": ""A straightforward way to start is the brute-force approach. How would you initially approach this problem to find the longest palindromic substring, without worrying about efficiency?"", ""relevant_code_snippet"": """"}, {""step_id"": 2, ""hint"": ""That's a good start! If you were to implement that, what would be the time complexity for generating all possible substrings? And then, what would be the complexity for checking if each of those substrings is a palindrome?"", ""relevant_code_snippet"": ""for (int i = 0; i < s.length(); ++i) {\n    for (int j = i; j < s.length(); ++j) {\n        // Substring s[i...j]\n        // How to check if s[i...j] is a palindrome?\n    }\n}""}, {""step_id"": 3, ""hint"": ""Excellent, the O(N^3) complexity is correct for the naive brute-force. Can we do better? Think about the core property of a palindrome: it reads the same forwards and backward. This implies a certain symmetry. How can we leverage this symmetry to avoid redundant checks?"", ""relevant_code_snippet"": """"}, {""step_id"": 4, ""hint"": ""Indeed, symmetry is key. Consider any palindromic substring. What's special about its center (or centers)? For example, 'racecar' has 'e' as its center. 'abba' has 'bb' as its center. What if we tried to build palindromes outwards from these 'centers'?"", ""relevant_code_snippet"": """"}, {""step_id"": 5, ""hint"": ""Precisely! If a palindrome has an odd length, it has a single character as its center (e.g., 'a' in 'aba'). How would you find the longest odd-length palindrome centered at an arbitrary character `s[i]`?"", ""relevant_code_snippet"": """"}, {""step_id"": 6, ""hint"": ""Great! Now, what about palindromes with an even length? They don't have a single central character but rather two identical characters as their 'center' (e.g., 'bb' in 'abba'). How would you find the longest even-length palindrome centered between `s[i]` and `s[i+1]` (assuming `s[i] == s[i+1]`)?"", ""relevant_code_snippet"": """"}, {""step_id"": 7, ""hint"": ""You've identified how to handle both odd and even length palindromes by expanding from their respective centers. How can you integrate these two expansion strategies into a single loop that iterates through your input string `s` to check all possible centers?"", ""relevant_code_snippet"": ""for (int i = 0; i < s.length(); ++i) {\n    // Logic for odd-length palindrome centered at s[i]\n\n    // Logic for even-length palindrome centered between s[i] and s[i+1]\n    // (Hint: Remember to check array bounds and if s[i] == s[i+1])\n}""}, {""step_id"": 8, ""hint"": ""The 'expanding outwards' logic is common to both odd and even cases. To keep your code clean and avoid repetition, you might want to extract this into a helper function. What would this helper function's signature look like (input parameters, return type) to facilitate the expansion from a given `left` and `right` starting point?"", ""relevant_code_snippet"": ""/* pair<int, int> extend(const string& s, int left, int right) {\n    // ... implement expansion logic ...\n    // Return the start and end indices of the palindrome found\n} */""}, {""step_id"": 9, ""hint"": ""With your `extend` helper function, you can now find the longest palindrome for each center. How will you keep track of the *overall* longest palindromic substring found across all centers as you iterate through the main loop? What information do you need to store?"", ""relevant_code_snippet"": ""pair<int, int> longest_indices = {0, 0}; // Stores [start, end] of the current longest palindrome\n\n// Inside your loop:\n// const auto [current_l, current_r] = extend(s, ...);\n// if (current_r - current_l > longest_indices.second - longest_indices.first) {\n//     // Update longest_indices\n// }""}, {""step_id"": 10, ""hint"": ""Finally, after iterating through all possible centers and identifying the start and end indices of the longest palindrome, how do you construct the final result string from the input `s` using these indices?"", ""relevant_code_snippet"": ""// return s.substr(start_index, length);""}, {""step_id"": 11, ""hint"": ""Excellent! You've now outlined an approach using the 'expand around center' strategy. What would be the time complexity of this improved algorithm? And what about the space complexity?"", ""relevant_code_snippet"": """"}]}"
