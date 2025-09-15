@@ -5,7 +5,7 @@ import time
 from typing import Dict, Any
 import random
 
-genai.configure(api_key="AIzaSyCv5HcCvk6i3v2JAo63cuYR4xOGBdC8MaI")
+genai.configure(api_key="YOUR-API-KEY")
 model = genai.GenerativeModel("gemini-2.5-flash-lite")
 
 def create_tutoring_prompt(problem_title: str, solution: str) -> str:
